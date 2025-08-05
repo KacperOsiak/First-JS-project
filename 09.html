@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Testowo</title>
+    <link rel="stylesheet" href="09styles.css">
+</head>
+<body>
+    <p>To do list practise 1</p>
+    <div class="todo-input-grid">
+        <input placeholder="Todo name" class="js-input name-input">
+        <input type="date" class="js-date date-input">
+        <button onclick="addTo();" class="js-button add-button">Add</button>
+    </div>
+    <div class="js-div todo-grid" ></div>
+    
+
+    <script>
+
+        const array = [];
+        render();
+        function render() {
+            const divElement = document.querySelector(".js-div");
+            divElement.innerHTML = "";
+            for(let i=0; i<array.length; i++) {
+                const index = array[i];
+                const html = `
+                    <div>${index.input}</div>
+                    <div>${index.date}</div>
+                    <button onclick="array.splice(${i},1); render();" class="js-detele-button delete-button">
+                        Delete
+                    </button>
+                `;
+                divElement.innerHTML += html;
+            }
+        }
+
+        function addTo() {
+            const inputElement = document.querySelector(".js-input");
+            const inputValue = inputElement.value;
+
+            const dateElement = document.querySelector(".js-date");
+            const dateValue = dateElement.value;
+            array.push(
+                {
+                    input: inputValue,
+                    date: dateValue
+                },
+            );
+            inputElement.value = "";
+            dateElement.value = "";
+
+            render();
+        }
+        
+
+    </script>
+</body>
+</html>
